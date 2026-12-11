@@ -1,0 +1,19 @@
+# Compiled binaries
+/chronosql
+/bench
+/bin/
+*.exe
+*.out
+*.test
+
+# Local database data directories
+*.db
+*.wal
+/data/
+/tmp/
+
+# IDE and OS files
+.DS_Store
+.vscode/
+.idea/
+coverage.txt

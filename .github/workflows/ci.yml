@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.19
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.19'
+
+      - name: Verify zero external dependencies
+        run: |
+          go mod verify
+          test ! -f go.sum
+
+      - name: Formatting
+        run: test -z "$(gofmt -l .)"
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test with Race Detector
+        run: go test -v -race -count=1 ./...
+
+      - name: Build Binaries
+        run: |
+          go build ./cmd/chronosql
+          go build ./cmd/bench
+          rm -f chronosql bench
